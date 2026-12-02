@@ -41,11 +41,15 @@
     ],
     projects: [
       {
-        id: 7, title: 'TRIRREME', badge: { pt: 'SÓCIO-FUNDADOR', en: 'CO-FOUNDER' },
-        tags: ['Sistemas sob medida', 'Web', 'Automação', 'Vercel'],
-        shortDesc: { pt: 'Empresa de desenvolvimento de software que fundei com dois sócios: sistemas sob medida, sites e automações para empresas.', en: 'Software development company I co-founded with two partners: custom systems, websites and automation for businesses.' },
-        longDesc: { pt: 'Sou sócio-fundador da TRIRREME, empresa de tecnologia criada com dois colegas de ADS do IFRO. Desenvolvemos sistemas sob medida (gestão de pedidos e estoque em tempo real), sites e catálogos digitais integrados ao WhatsApp, automações e integrações com planilhas e ERPs, além de consultoria, suporte e hospedagem. Trabalhamos com escopo, prazo e preço fechados, metodologia em etapas e entregas quinzenais.', en: 'I am a co-founder of TRIRREME, a tech company started with two fellow Systems Analysis students from IFRO. We build custom systems (real-time order and inventory management), websites and digital catalogs integrated with WhatsApp, automations and integrations with spreadsheets and ERPs, plus consulting, support and hosting. We work with fixed scope, timeline and price, a staged methodology and bi-weekly deliveries.' },
-        links: [{ label: 'Site', url: 'https://trirreme.com/' }],
+        id: 8, title: 'SARtellite', badge: { pt: 'NASA SPACE APPS 2026', en: 'NASA SPACE APPS 2026' },
+        tags: ['React', 'TypeScript', 'MapLibre GL', 'Python', 'NISAR', 'Sentinel-1', 'FIRMS'],
+        shortDesc: { pt: 'Plataforma web que cruza dados de radar de satélite (Sentinel-1 e NISAR) com focos de calor do FIRMS para monitorar o desmatamento em Rondônia.', en: 'Web platform that combines satellite radar data (Sentinel-1 and NISAR) with FIRMS fire hotspots to monitor deforestation in Rondônia.' },
+        longDesc: { pt: 'Projeto da equipe Astrópodes no NASA Space Apps Challenge 2026 (etapa de Vilhena, RO), no desafio "Dancing with the SARs". O radar mostra que a floresta mudou, mas não diz o que aconteceu: o SARtellite cruza o Sentinel-1 (que avisa que algo mudou), o NISAR (que confirma que as árvores caíram) e os focos de calor do FIRMS (que mostram se houve fogo) para dizer se a floresta foi derrubada ou queimada, reduzindo os alarmes falsos. Mapa interativo em tela cheia com linha do tempo, feito com React, TypeScript e MapLibre GL, alimentado por um pipeline em Python que processa os dados de satélite. Atuei como desenvolvedor full stack.', en: 'Team Astrópodes project at the NASA Space Apps Challenge 2026 (Vilhena, RO local event), for the "Dancing with the SARs" challenge. Radar shows that the forest changed, but not what happened: SARtellite combines Sentinel-1 (which flags a change), NISAR (which confirms the trees fell) and FIRMS fire hotspots (which show whether there was fire) to tell whether the forest was cut down or burned, reducing false alarms. A full-screen interactive map with a timeline, built with React, TypeScript and MapLibre GL and fed by a Python pipeline that processes the satellite data. I worked as a full-stack developer.' },
+        links: [
+          { label: 'Live Demo', url: 'https://wellingtonpereiraluiz.github.io/SARtellite/' },
+          { label: 'GitHub', url: 'https://github.com/WellingtonPereiraLuiz/SARtellite' },
+          { label: 'Desafio NASA', url: 'https://www.spaceappschallenge.org/2026/challenges/dancing-with-the-sars/' },
+        ],
       },
       {
         id: 3, title: 'CustoDoce', badge: { pt: '1º LUGAR — HACKATHON IFRO', en: '1ST PLACE — IFRO HACKATHON' },
@@ -91,6 +95,20 @@
       },
     ],
     certifications: [
+      {
+        id: 3,
+        name: { pt: 'Galactic Problem Solver — NASA Space Apps Challenge 2026', en: 'Galactic Problem Solver — NASA Space Apps Challenge 2026' },
+        issuer: { pt: 'NASA Space Apps Challenge (etapa local de Vilhena, RO)', en: 'NASA Space Apps Challenge (Vilhena, RO local event)' },
+        description: { pt: 'Certificado de participação no NASA Space Apps Challenge 2026, hackathon internacional da NASA com agências espaciais parceiras. Com a equipe Astrópodes, desenvolvemos o SARtellite para o desafio "Dancing with the SARs": uma plataforma web que cruza radar de satélite (Sentinel-1 e NISAR) com focos de calor do FIRMS para dizer se a floresta de Rondônia foi derrubada ou queimada.', en: 'Certificate of participation in the NASA Space Apps Challenge 2026, NASA\'s international hackathon with partner space agencies. With team Astrópodes, we built SARtellite for the "Dancing with the SARs" challenge: a web platform that combines satellite radar (Sentinel-1 and NISAR) with FIRMS fire hotspots to tell whether the Rondônia forest was cut down or burned.' },
+        startDate: { pt: '14 Nov 2026', en: 'Nov 14, 2026' },
+        endDate: { pt: '15 Nov 2026', en: 'Nov 15, 2026' },
+        institution: { pt: 'NASA, em parceria com agências espaciais (ESA, JAXA, CSA, AEB e outras)', en: 'NASA, in partnership with space agencies (ESA, JAXA, CSA, AEB and others)' },
+        links: [
+          { label: 'Certificado', url: 'https://wellingtonpereiraluiz.github.io/portfolio/assets/certificado-nasa-space-apps-2026.jpg' },
+          { label: 'SARtellite', url: 'https://wellingtonpereiraluiz.github.io/SARtellite/' },
+          { label: 'Desafio', url: 'https://www.spaceappschallenge.org/2026/challenges/dancing-with-the-sars/' },
+        ],
+      },
       {
         id: 1,
         name: { pt: '1º Lugar — Hackathon Extensionista IFRO Ariquemes 2026/1', en: '1st Place — IFRO Ariquemes Extension Hackathon 2026/1' },
@@ -496,9 +514,9 @@
       const metas = [
         { label: t.mStart, value: tr(c.startDate, state.lang) },
         { label: t.mEnd, value: tr(c.endDate, state.lang) },
-        { label: t.mHours, value: c.hours + 'h' },
+        { label: t.mHours, value: c.hours != null && c.hours !== '' ? c.hours + 'h' : '' },
         { label: t.mInst, value: tr(c.institution, state.lang) },
-      ];
+      ].filter((m) => m.value);
       const links = (c.links || []).map((lk) =>
         `<a class="cert-link" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${esc(lk.label)} ↗</a>`
       ).join('');

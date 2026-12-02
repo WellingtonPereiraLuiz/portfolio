@@ -73,7 +73,7 @@
         { key: 'startDate', label: 'Início', kind: 'i18n' },
         { key: 'endDate', label: 'Conclusão', kind: 'i18n' },
         { key: 'institution', label: 'Instituição', kind: 'i18n' },
-        { key: 'hours', label: 'Carga horária (horas)', kind: 'number', required: true },
+        { key: 'hours', label: 'Carga horária (horas, opcional)', kind: 'number' },
         { key: 'links', label: 'Links', kind: 'links' },
       ],
     },
