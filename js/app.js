@@ -8,6 +8,7 @@
   const FOG_INTENSITY = 0.55;
   const DEFAULT_LANG = 'pt';
   const CONTENT_TIMEOUT_MS = 4000;
+  const BIRTH_DATE = { year: 2005, month: 2, day: 1 }; // 01/02/2005 — usada pelo {idade} da bio
 
   // ────────────────────────────────────────────────────────────────────────
   // Data
@@ -17,8 +18,8 @@
       name: 'Wellington Luiz',
       title: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
       bio: {
-        pt: 'Olá! Sou o Wellington, tenho 21 anos, estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO e estagiário na Prefeitura de Ariquemes. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.',
-        en: "Hi! I'm Wellington, 21, a Systems Analysis and Development student at IFRO and an intern at Ariquemes City Hall. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry.",
+        pt: 'Olá! Sou o Wellington, tenho {idade} anos, sou desenvolvedor de software na ILYSYN Systems e estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.',
+        en: "Hi! I'm Wellington, {idade}, a software developer at ILYSYN Systems and a Systems Analysis and Development student at IFRO. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry.",
       },
       education: { pt: 'Análise e Desenvolvimento de Sistemas — IFRO Ariquemes', en: 'Systems Analysis and Development — IFRO Ariquemes' },
       languages: { pt: 'Português (nativo) · Inglês (iniciante)', en: 'Portuguese (native) · English (beginner)' },
@@ -40,11 +41,15 @@
     ],
     projects: [
       {
-        id: 7, title: 'TRIRREME', badge: { pt: 'SÓCIO-FUNDADOR', en: 'CO-FOUNDER' },
-        tags: ['Sistemas sob medida', 'Web', 'Automação', 'Vercel'],
-        shortDesc: { pt: 'Empresa de desenvolvimento de software que fundei com dois sócios: sistemas sob medida, sites e automações para empresas.', en: 'Software development company I co-founded with two partners: custom systems, websites and automation for businesses.' },
-        longDesc: { pt: 'Sou sócio-fundador da TRIRREME, empresa de tecnologia criada com dois colegas de ADS do IFRO. Desenvolvemos sistemas sob medida (gestão de pedidos e estoque em tempo real), sites e catálogos digitais integrados ao WhatsApp, automações e integrações com planilhas e ERPs, além de consultoria, suporte e hospedagem. Trabalhamos com escopo, prazo e preço fechados, metodologia em etapas e entregas quinzenais.', en: 'I am a co-founder of TRIRREME, a tech company started with two fellow Systems Analysis students from IFRO. We build custom systems (real-time order and inventory management), websites and digital catalogs integrated with WhatsApp, automations and integrations with spreadsheets and ERPs, plus consulting, support and hosting. We work with fixed scope, timeline and price, a staged methodology and bi-weekly deliveries.' },
-        links: [{ label: 'Site', url: 'https://trirreme.com/' }],
+        id: 8, title: 'SARtellite', badge: { pt: 'NASA SPACE APPS 2026', en: 'NASA SPACE APPS 2026' },
+        tags: ['React', 'TypeScript', 'MapLibre GL', 'Python', 'NISAR', 'Sentinel-1', 'FIRMS'],
+        shortDesc: { pt: 'Plataforma web que cruza dados de radar de satélite (Sentinel-1 e NISAR) com focos de calor do FIRMS para monitorar o desmatamento em Rondônia.', en: 'Web platform that combines satellite radar data (Sentinel-1 and NISAR) with FIRMS fire hotspots to monitor deforestation in Rondônia.' },
+        longDesc: { pt: 'Projeto da equipe Astrópodes no NASA Space Apps Challenge 2026 (etapa de Vilhena, RO), no desafio "Dancing with the SARs". O radar mostra que a floresta mudou, mas não diz o que aconteceu: o SARtellite cruza o Sentinel-1 (que avisa que algo mudou), o NISAR (que confirma que as árvores caíram) e os focos de calor do FIRMS (que mostram se houve fogo) para dizer se a floresta foi derrubada ou queimada, reduzindo os alarmes falsos. Mapa interativo em tela cheia com linha do tempo, feito com React, TypeScript e MapLibre GL, alimentado por um pipeline em Python que processa os dados de satélite. Atuei como desenvolvedor full stack.', en: 'Team Astrópodes project at the NASA Space Apps Challenge 2026 (Vilhena, RO local event), for the "Dancing with the SARs" challenge. Radar shows that the forest changed, but not what happened: SARtellite combines Sentinel-1 (which flags a change), NISAR (which confirms the trees fell) and FIRMS fire hotspots (which show whether there was fire) to tell whether the forest was cut down or burned, reducing false alarms. A full-screen interactive map with a timeline, built with React, TypeScript and MapLibre GL and fed by a Python pipeline that processes the satellite data. I worked as a full-stack developer.' },
+        links: [
+          { label: 'Live Demo', url: 'https://wellingtonpereiraluiz.github.io/SARtellite/' },
+          { label: 'GitHub', url: 'https://github.com/WellingtonPereiraLuiz/SARtellite' },
+          { label: 'Desafio NASA', url: 'https://www.spaceappschallenge.org/2026/challenges/dancing-with-the-sars/' },
+        ],
       },
       {
         id: 3, title: 'CustoDoce', badge: { pt: '1º LUGAR — HACKATHON IFRO', en: '1ST PLACE — IFRO HACKATHON' },
@@ -75,7 +80,7 @@
         links: [{ label: 'Live MVP', url: 'https://anne-ilustradora.vercel.app/' }],
       },
       {
-        id: 5, title: 'Casa Nossa Imobiliária', badge: '',
+        id: 5, title: 'Template Imobiliária', badge: '',
         tags: ['React', 'Supabase', 'Vercel'],
         shortDesc: { pt: 'Site de imobiliária com catálogo de imóveis para compra, venda e aluguel, com filtros de busca.', en: 'Real estate agency website with a property catalog for buying, selling and renting, plus search filters.' },
         longDesc: { pt: 'Modelo de site para imobiliárias: catálogo de imóveis para compra, venda e aluguel com filtros avançados de busca, apresentação dos serviços da imobiliária (como avaliação técnica de imóveis) e foco em atendimento próximo ao cliente. Construído com React e Supabase e hospedado na Vercel, serve como vitrine para oferecer o serviço a imobiliárias locais.', en: 'A website template for real estate agencies: a property catalog for buying, selling and renting with advanced search filters, a presentation of the agency services (such as technical property appraisal) and a focus on close customer service. Built with React and Supabase and hosted on Vercel, it works as a showcase to offer the service to local agencies.' },
@@ -90,6 +95,20 @@
       },
     ],
     certifications: [
+      {
+        id: 3,
+        name: { pt: 'Galactic Problem Solver — NASA Space Apps Challenge 2026', en: 'Galactic Problem Solver — NASA Space Apps Challenge 2026' },
+        issuer: { pt: 'NASA Space Apps Challenge (etapa local de Vilhena, RO)', en: 'NASA Space Apps Challenge (Vilhena, RO local event)' },
+        description: { pt: 'Certificado de participação no NASA Space Apps Challenge 2026, hackathon internacional da NASA com agências espaciais parceiras. Com a equipe Astrópodes, desenvolvemos o SARtellite para o desafio "Dancing with the SARs": uma plataforma web que cruza radar de satélite (Sentinel-1 e NISAR) com focos de calor do FIRMS para dizer se a floresta de Rondônia foi derrubada ou queimada.', en: 'Certificate of participation in the NASA Space Apps Challenge 2026, NASA\'s international hackathon with partner space agencies. With team Astrópodes, we built SARtellite for the "Dancing with the SARs" challenge: a web platform that combines satellite radar (Sentinel-1 and NISAR) with FIRMS fire hotspots to tell whether the Rondônia forest was cut down or burned.' },
+        startDate: { pt: '14 Nov 2026', en: 'Nov 14, 2026' },
+        endDate: { pt: '15 Nov 2026', en: 'Nov 15, 2026' },
+        institution: { pt: 'NASA, em parceria com agências espaciais (ESA, JAXA, CSA, AEB e outras)', en: 'NASA, in partnership with space agencies (ESA, JAXA, CSA, AEB and others)' },
+        links: [
+          { label: 'Certificado', url: 'https://wellingtonpereiraluiz.github.io/portfolio/assets/certificado-nasa-space-apps-2026.jpg' },
+          { label: 'SARtellite', url: 'https://wellingtonpereiraluiz.github.io/SARtellite/' },
+          { label: 'Desafio', url: 'https://www.spaceappschallenge.org/2026/challenges/dancing-with-the-sars/' },
+        ],
+      },
       {
         id: 1,
         name: { pt: '1º Lugar — Hackathon Extensionista IFRO Ariquemes 2026/1', en: '1st Place — IFRO Ariquemes Extension Hackathon 2026/1' },
@@ -116,16 +135,16 @@
     career: [
       {
         id: 3, company: 'ILYSYN Systems',
-        role: { pt: 'Desenvolvedor — Período de Avaliação', en: 'Developer — Trial Period' },
+        role: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
         period: { pt: 'Set 2026 — Presente', en: 'Sep 2026 — Present' },
-        shortDesc: { pt: 'Período de avaliação de 3 meses para contratação como desenvolvedor: desenvolvimento assistido por IA e prospecção de clientes.', en: '3-month trial period toward a developer position: AI-assisted development and client prospecting.' },
+        shortDesc: { pt: 'Contratado como desenvolvedor após o período de avaliação: sites e sistemas para clientes, documentação e prospecção.', en: 'Hired as a developer after the trial period: websites and systems for clients, documentation and prospecting.' },
         description: { pt: 'Desenvolvimento de sistemas e sites, prospecção de clientes no mercado dos EUA e participação em análises técnicas, seguindo boas práticas de engenharia de software com apoio de IA.', en: 'Development of systems and websites, client prospecting in the US market and participation in technical reviews, following software engineering best practices with AI support.' },
         achievements: { pt: ['Desenvolvimento com IA', 'Front-end', 'Prospecção Outbound'], en: ['AI-Assisted Development', 'Front-end', 'Outbound Prospecting'] },
       },
       {
         id: 1, company: 'Prefeitura de Ariquemes',
         role: { pt: 'Estagiário de TI', en: 'IT Intern' },
-        period: { pt: 'Abr 2026 — Presente', en: 'Apr 2026 — Present' },
+        period: { pt: 'Abr 2026 — Out 2026', en: 'Apr 2026 — Oct 2026' },
         shortDesc: { pt: 'Infraestrutura de TI e suporte a redes públicas municipais.', en: 'IT infrastructure and public network support.' },
         description: { pt: 'Atuação no suporte e manutenção da infraestrutura de TI da prefeitura: administração de redes locais, configuração de roteadores e switches, gerenciamento de servidores públicos e manutenção preventiva de hardware, garantindo conectividade das secretarias municipais e suporte técnico avançado aos usuários de sistemas corporativos.', en: "Support and maintenance of the city hall's IT infrastructure: local network administration, router and switch configuration, public server management and preventive hardware maintenance, ensuring connectivity across municipal departments and advanced technical support for corporate system users." },
         achievements: { pt: ['Infraestrutura de TI', 'Redes & Conectividade', 'Suporte Público'], en: ['IT Infrastructure', 'Networks & Connectivity', 'Public Support'] },
@@ -275,12 +294,26 @@
     }
   }
 
+  // Idade de hoje: os anos desde o nascimento, menos 1 se o aniversário
+  // deste ano ainda não chegou.
+  function currentAge() {
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const birthdayPassed = month > BIRTH_DATE.month || (month === BIRTH_DATE.month && now.getDate() >= BIRTH_DATE.day);
+    return now.getFullYear() - BIRTH_DATE.year - (birthdayPassed ? 0 : 1);
+  }
+
+  // Troca {idade} (ou {age}) no texto pela idade atual.
+  function fillAge(text) {
+    return String(text).replace(/\{(idade|age)\}/g, String(currentAge()));
+  }
+
   function renderPage() {
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
     const t = LABELS[state.lang] || LABELS.pt;
     const data = state.data;
     const p = data.personal;
-    const bioFull = tr(p.bio, state.lang);
+    const bioFull = fillAge(tr(p.bio, state.lang));
     const heroBioShort = bioFull.length > 190 ? bioFull.slice(0, (bioFull.indexOf('.', 120) + 1) || 190) : bioFull;
 
     document.getElementById('app').innerHTML =
@@ -481,9 +514,9 @@
       const metas = [
         { label: t.mStart, value: tr(c.startDate, state.lang) },
         { label: t.mEnd, value: tr(c.endDate, state.lang) },
-        { label: t.mHours, value: c.hours + 'h' },
+        { label: t.mHours, value: c.hours != null && c.hours !== '' ? c.hours + 'h' : '' },
         { label: t.mInst, value: tr(c.institution, state.lang) },
-      ];
+      ].filter((m) => m.value);
       const links = (c.links || []).map((lk) =>
         `<a class="cert-link" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${esc(lk.label)} ↗</a>`
       ).join('');

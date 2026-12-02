@@ -39,6 +39,7 @@ Entre com o seu e-mail e senha do Supabase. Há um formulário para os dados pes
 
 - **Histórico**: cada salvamento guarda a versão anterior (até 50). Em "Histórico", **CARREGAR ESTA VERSÃO** traz uma versão antiga para o formulário; ela só vai para o site se você salvar.
 - **Campos em inglês** são opcionais: se ficarem vazios, o site mostra o texto em português.
+- **Idade automática**: na bio, escreva `{idade}` onde a idade deve aparecer. O site calcula o número pela data de nascimento (`BIRTH_DATE` no topo de `js/app.js`) e ele muda sozinho a cada aniversário.
 
 ### De onde o site lê o conteúdo
 
