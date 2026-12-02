@@ -1,5 +1,5 @@
 # Wellington Luiz — Portfólio
-
+te
 Portfólio profissional de Wellington Luiz, desenvolvedor de software. Site estático em HTML/CSS/JS puro, com identidade visual inspirada em souls-like (Mortal Shell) tratada de forma limpa e profissional: fundo escuro, névoa e brasas sutis, tipografia serifada para títulos e monoespaçada para rótulos, tudo em tons de ciano.
 
 🔗 **Site no ar:** https://wellingtonpereiraluiz.github.io/portfolio/
