@@ -2,7 +2,7 @@
 -- Portfólio: conteúdo inicial
 --
 -- Rode no SQL Editor do Supabase DEPOIS do schema.sql. Cria a linha única de
--- conteúdo com o PORTFOLIO_DATA do js/app.js (versão de 30/09/2026).
+-- conteúdo com o PORTFOLIO_DATA do js/app.js (versão de 02/12/2026).
 -- Rodar de novo substitui o conteúdo atual (a versão anterior vai para o
 -- histórico).
 -- ════════════════════════════════════════════════════════════════════════
@@ -15,8 +15,8 @@ values (1, $portfolio${
       "en": "Software Developer"
     },
     "bio": {
-      "pt": "Olá! Sou o Wellington, tenho 21 anos, estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO e estagiário na Prefeitura de Ariquemes. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.",
-      "en": "Hi! I'm Wellington, 21, a Systems Analysis and Development student at IFRO and an intern at Ariquemes City Hall. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry."
+      "pt": "Olá! Sou o Wellington, tenho {idade} anos, sou desenvolvedor de software na ILYSYN Systems e estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.",
+      "en": "Hi! I'm Wellington, {idade}, a software developer at ILYSYN Systems and a Systems Analysis and Development student at IFRO. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry."
     },
     "education": {
       "pt": "Análise e Desenvolvimento de Sistemas — IFRO Ariquemes",
@@ -254,7 +254,7 @@ values (1, $portfolio${
     },
     {
       "id": 5,
-      "title": "Casa Nossa Imobiliária",
+      "title": "Template Imobiliária",
       "badge": "",
       "tags": [
         "React",
@@ -382,16 +382,16 @@ values (1, $portfolio${
       "id": 3,
       "company": "ILYSYN Systems",
       "role": {
-        "pt": "Desenvolvedor — Período de Avaliação",
-        "en": "Developer — Trial Period"
+        "pt": "Desenvolvedor de Software",
+        "en": "Software Developer"
       },
       "period": {
         "pt": "Set 2026 — Presente",
         "en": "Sep 2026 — Present"
       },
       "shortDesc": {
-        "pt": "Período de avaliação de 3 meses para contratação como desenvolvedor: desenvolvimento assistido por IA e prospecção de clientes.",
-        "en": "3-month trial period toward a developer position: AI-assisted development and client prospecting."
+        "pt": "Contratado como desenvolvedor após o período de avaliação: sites e sistemas para clientes, documentação e prospecção.",
+        "en": "Hired as a developer after the trial period: websites and systems for clients, documentation and prospecting."
       },
       "description": {
         "pt": "Desenvolvimento de sistemas e sites, prospecção de clientes no mercado dos EUA e participação em análises técnicas, seguindo boas práticas de engenharia de software com apoio de IA.",
@@ -418,8 +418,8 @@ values (1, $portfolio${
         "en": "IT Intern"
       },
       "period": {
-        "pt": "Abr 2026 — Presente",
-        "en": "Apr 2026 — Present"
+        "pt": "Abr 2026 — Out 2026",
+        "en": "Apr 2026 — Oct 2026"
       },
       "shortDesc": {
         "pt": "Infraestrutura de TI e suporte a redes públicas municipais.",

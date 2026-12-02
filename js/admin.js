@@ -10,7 +10,10 @@
     { key: 'name', label: 'Nome', kind: 'text', required: true },
     { key: 'location', label: 'Localização', kind: 'text', required: true },
     { key: 'title', label: 'Título', kind: 'i18n', required: true },
-    { key: 'bio', label: 'Bio', kind: 'i18n-area', required: true, rows: 7 },
+    {
+      key: 'bio', label: 'Bio', kind: 'i18n-area', required: true, rows: 7,
+      hint: 'Escreva <code>{idade}</code> onde a idade deve aparecer: o site troca pelo número certo, calculado pela data de nascimento (em <code>js/app.js</code>), e ele muda sozinho a cada aniversário.',
+    },
     { key: 'education', label: 'Educação', kind: 'i18n', required: true },
     { key: 'languages', label: 'Idiomas', kind: 'i18n', required: true },
     { key: 'quote', label: 'Citação', kind: 'i18n', required: true },
@@ -435,6 +438,7 @@
             <div class="painel-lang"><label for="${fieldId(path + '.pt')}">PT</label>${input(path + '.pt', val('pt'), kind, reqAttr)}</div>
             <div class="painel-lang"><label for="${fieldId(path + '.en')}">EN</label>${input(path + '.en', val('en'), kind)}</div>
           </div>
+          ${f.hint ? `<p class="painel-hint">${f.hint}</p>` : ''}
         </fieldset>`;
       }
       case 'links': {

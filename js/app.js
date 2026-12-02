@@ -8,6 +8,7 @@
   const FOG_INTENSITY = 0.55;
   const DEFAULT_LANG = 'pt';
   const CONTENT_TIMEOUT_MS = 4000;
+  const BIRTH_DATE = { year: 2005, month: 2, day: 1 }; // 01/02/2005 — usada pelo {idade} da bio
 
   // ────────────────────────────────────────────────────────────────────────
   // Data
@@ -17,8 +18,8 @@
       name: 'Wellington Luiz',
       title: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
       bio: {
-        pt: 'Olá! Sou o Wellington, tenho 21 anos, estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO e estagiário na Prefeitura de Ariquemes. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.',
-        en: "Hi! I'm Wellington, 21, a Systems Analysis and Development student at IFRO and an intern at Ariquemes City Hall. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry.",
+        pt: 'Olá! Sou o Wellington, tenho {idade} anos, sou desenvolvedor de software na ILYSYN Systems e estudante de Análise e Desenvolvimento de Sistemas (ADS) no IFRO. Meu foco está em estudar engenharia de software e construir side projects práticos para aplicar conceitos e testar novas tecnologias. Utilizo IA de forma estratégica para acelerar o aprendizado e otimizar meu fluxo de desenvolvimento. Sou movido por disciplina diária e evolução contínua, buscando dominar clean code e lógica de programação para alcançar meu maior objetivo: atuar no setor aeroespacial.',
+        en: "Hi! I'm Wellington, {idade}, a software developer at ILYSYN Systems and a Systems Analysis and Development student at IFRO. I focus on software engineering and practical side projects to apply concepts and test new technologies, using AI strategically to speed up learning and optimize my workflow. Driven by daily discipline and continuous evolution, mastering clean code and programming logic toward my long-term goal: the aerospace industry.",
       },
       education: { pt: 'Análise e Desenvolvimento de Sistemas — IFRO Ariquemes', en: 'Systems Analysis and Development — IFRO Ariquemes' },
       languages: { pt: 'Português (nativo) · Inglês (iniciante)', en: 'Portuguese (native) · English (beginner)' },
@@ -75,7 +76,7 @@
         links: [{ label: 'Live MVP', url: 'https://anne-ilustradora.vercel.app/' }],
       },
       {
-        id: 5, title: 'Casa Nossa Imobiliária', badge: '',
+        id: 5, title: 'Template Imobiliária', badge: '',
         tags: ['React', 'Supabase', 'Vercel'],
         shortDesc: { pt: 'Site de imobiliária com catálogo de imóveis para compra, venda e aluguel, com filtros de busca.', en: 'Real estate agency website with a property catalog for buying, selling and renting, plus search filters.' },
         longDesc: { pt: 'Modelo de site para imobiliárias: catálogo de imóveis para compra, venda e aluguel com filtros avançados de busca, apresentação dos serviços da imobiliária (como avaliação técnica de imóveis) e foco em atendimento próximo ao cliente. Construído com React e Supabase e hospedado na Vercel, serve como vitrine para oferecer o serviço a imobiliárias locais.', en: 'A website template for real estate agencies: a property catalog for buying, selling and renting with advanced search filters, a presentation of the agency services (such as technical property appraisal) and a focus on close customer service. Built with React and Supabase and hosted on Vercel, it works as a showcase to offer the service to local agencies.' },
@@ -116,16 +117,16 @@
     career: [
       {
         id: 3, company: 'ILYSYN Systems',
-        role: { pt: 'Desenvolvedor — Período de Avaliação', en: 'Developer — Trial Period' },
+        role: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
         period: { pt: 'Set 2026 — Presente', en: 'Sep 2026 — Present' },
-        shortDesc: { pt: 'Período de avaliação de 3 meses para contratação como desenvolvedor: desenvolvimento assistido por IA e prospecção de clientes.', en: '3-month trial period toward a developer position: AI-assisted development and client prospecting.' },
+        shortDesc: { pt: 'Contratado como desenvolvedor após o período de avaliação: sites e sistemas para clientes, documentação e prospecção.', en: 'Hired as a developer after the trial period: websites and systems for clients, documentation and prospecting.' },
         description: { pt: 'Desenvolvimento de sistemas e sites, prospecção de clientes no mercado dos EUA e participação em análises técnicas, seguindo boas práticas de engenharia de software com apoio de IA.', en: 'Development of systems and websites, client prospecting in the US market and participation in technical reviews, following software engineering best practices with AI support.' },
         achievements: { pt: ['Desenvolvimento com IA', 'Front-end', 'Prospecção Outbound'], en: ['AI-Assisted Development', 'Front-end', 'Outbound Prospecting'] },
       },
       {
         id: 1, company: 'Prefeitura de Ariquemes',
         role: { pt: 'Estagiário de TI', en: 'IT Intern' },
-        period: { pt: 'Abr 2026 — Presente', en: 'Apr 2026 — Present' },
+        period: { pt: 'Abr 2026 — Out 2026', en: 'Apr 2026 — Oct 2026' },
         shortDesc: { pt: 'Infraestrutura de TI e suporte a redes públicas municipais.', en: 'IT infrastructure and public network support.' },
         description: { pt: 'Atuação no suporte e manutenção da infraestrutura de TI da prefeitura: administração de redes locais, configuração de roteadores e switches, gerenciamento de servidores públicos e manutenção preventiva de hardware, garantindo conectividade das secretarias municipais e suporte técnico avançado aos usuários de sistemas corporativos.', en: "Support and maintenance of the city hall's IT infrastructure: local network administration, router and switch configuration, public server management and preventive hardware maintenance, ensuring connectivity across municipal departments and advanced technical support for corporate system users." },
         achievements: { pt: ['Infraestrutura de TI', 'Redes & Conectividade', 'Suporte Público'], en: ['IT Infrastructure', 'Networks & Connectivity', 'Public Support'] },
@@ -275,12 +276,26 @@
     }
   }
 
+  // Idade de hoje: os anos desde o nascimento, menos 1 se o aniversário
+  // deste ano ainda não chegou.
+  function currentAge() {
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const birthdayPassed = month > BIRTH_DATE.month || (month === BIRTH_DATE.month && now.getDate() >= BIRTH_DATE.day);
+    return now.getFullYear() - BIRTH_DATE.year - (birthdayPassed ? 0 : 1);
+  }
+
+  // Troca {idade} (ou {age}) no texto pela idade atual.
+  function fillAge(text) {
+    return String(text).replace(/\{(idade|age)\}/g, String(currentAge()));
+  }
+
   function renderPage() {
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
     const t = LABELS[state.lang] || LABELS.pt;
     const data = state.data;
     const p = data.personal;
-    const bioFull = tr(p.bio, state.lang);
+    const bioFull = fillAge(tr(p.bio, state.lang));
     const heroBioShort = bioFull.length > 190 ? bioFull.slice(0, (bioFull.indexOf('.', 120) + 1) || 190) : bioFull;
 
     document.getElementById('app').innerHTML =
