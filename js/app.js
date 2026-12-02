@@ -7,7 +7,6 @@
   const EMBER_COUNT = 14;
   const FOG_INTENSITY = 0.55;
   const DEFAULT_LANG = 'pt';
-  const CONTENT_TIMEOUT_MS = 4000;
   const BIRTH_DATE = { year: 2005, month: 2, day: 1 }; // 01/02/2005 — usada pelo {idade} da bio
 
   // ────────────────────────────────────────────────────────────────────────
@@ -214,32 +213,13 @@
     try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
   }
 
-  function defaultData() {
-    return JSON.parse(JSON.stringify(PORTFOLIO_DATA));
-  }
-
-  // Content comes from Supabase (edited in admin.html); PORTFOLIO_DATA above is the
-  // fallback when Supabase is not configured, unreachable, slow or returns a bad shape.
-  async function loadContent() {
-    if (!supabaseConfigured()) return defaultData();
-    try {
-      const row = await fetchPortfolioContent({ timeoutMs: CONTENT_TIMEOUT_MS });
-      const err = portfolioDataError(row.data);
-      if (err) throw new Error('formato inválido: ' + err);
-      return row.data;
-    } catch (e) {
-      console.warn('Conteúdo do Supabase indisponível; usando o PORTFOLIO_DATA do app.js.', e);
-      return defaultData();
-    }
-  }
-
   // ────────────────────────────────────────────────────────────────────────
   // State
   // ────────────────────────────────────────────────────────────────────────
   const state = {
     lang: ['pt', 'en'].includes(storeGet('wl_lang')) ? storeGet('wl_lang') : DEFAULT_LANG,
     active: 'sobre',
-    data: null,
+    data: PORTFOLIO_DATA, // todo o conteúdo do site vem daqui (js/app.js)
     modal: null,
     openCert: null,
   };
@@ -282,18 +262,6 @@
   // ────────────────────────────────────────────────────────────────────────
   // Rendering: main app (nav + sections + footer)
   // ────────────────────────────────────────────────────────────────────────
-  // If the loaded content still breaks rendering, fall back to PORTFOLIO_DATA so the
-  // page never ends up blank.
-  function renderApp() {
-    try {
-      renderPage();
-    } catch (err) {
-      console.error('Falha ao renderizar o conteúdo; usando o PORTFOLIO_DATA do app.js.', err);
-      state.data = defaultData();
-      renderPage();
-    }
-  }
-
   // Idade de hoje: os anos desde o nascimento, menos 1 se o aniversário
   // deste ano ainda não chegou.
   function currentAge() {
@@ -728,7 +696,7 @@
     storeSet('wl_lang', lang);
     state.lang = lang;
     closeModal();
-    renderApp();
+    renderPage();
   }
 
   // ────────────────────────────────────────────────────────────────────────
@@ -925,13 +893,7 @@
 
   buildEmbers();
   const introBars = createLetterbox();
-  const appRoot = document.getElementById('app');
-  appRoot.setAttribute('aria-busy', 'true');
-  loadContent().then((data) => {
-    state.data = data;
-    playIntro(introBars); // class set before the first paint of the content
-    renderApp();
-    appRoot.removeAttribute('aria-busy');
-    spy();
-  });
+  playIntro(introBars); // class set before the first paint of the content
+  renderPage();
+  spy();
 })();
